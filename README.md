@@ -1,7 +1,7 @@
 # C-Programming
 
 ## Overview
-A topic-wise collection of **56 standalone C programs** (plus 1 custom header and 1 sample data file) covering C fundamentals, operators, control flow, functions, arrays, pointers, structures, unions, POSIX file I/O, and preprocessor-based modular compilation. Each file is self-contained (with a multi-file preprocessor example in `12-Preprocessor/`) and organized progressively for clarity and hands-on reference.
+A topic-wise collection of **101 C source files** (99 standalone + 2 multi-file in `12-Preprocessor/`, plus 1 custom header and 1 sample data file) covering C fundamentals, operators, control flow, functions, arrays, strings, pointers, structures, unions, dynamic memory allocation, POSIX file I/O, preprocessor-based modular compilation, and bitwise operations. Each file is self-contained (with a multi-file preprocessor example in `12-Preprocessor/`) and organized progressively for clarity and hands-on reference.
 
 ## Repository Structure
 ```text
@@ -11,14 +11,14 @@ C-Programming/
 ├── 03-Control-Statements/
 ├── 04-Functions/
 ├── 05-Arrays/
-├── 06-Strings/                    (.gitkeep)
+├── 06-Strings/
 ├── 07-Pointers/
 ├── 08-Structures/
 ├── 09-Unions/
-├── 10-Dynamic-Memory-Allocation/  (.gitkeep)
+├── 10-Dynamic-Memory-Allocation/
 ├── 11-File-Handling/
 ├── 12-Preprocessor/
-├── 13-Bitwise-Operations/         (.gitkeep)
+├── 13-Bitwise-Operations/
 ├── .gitignore
 └── README.md
 ```
@@ -27,18 +27,18 @@ C-Programming/
 | Module | Files | Focus Areas |
 | :--- | :---: | :--- |
 | `01-Basic-Programs/` | 9 | Console output, primitive types, modifiers, `typedef` aliases, local/global addition, `scanf` input |
-| `02-Operators/` | 4 | Address-of (`&`) operator, `sizeof` on data types, variables, and floating-point literals |
-| `03-Control-Statements/` | 1 | `switch-case` interactive arithmetic calculator |
-| `04-Functions/` | 2 | `void` vs. value-returning user-defined functions |
+| `02-Operators/` | 7 | Address-of (`&`), `sizeof` on types/variables/literals, logical `&&`/`||`, and compound relational checks |
+| `03-Control-Statements/` | 9 | `if`, `if-else`, `else-if` ladder, nested `if`, `switch-case`, `for` loops, and `while` loops |
+| `04-Functions/` | 4 | `void` vs. value-returning functions, zero-divisor guards, and custom `BOOL` typedef return functions |
 | `05-Arrays/` | 6 | Base addressing (`Arr` vs `&Arr`), element indexing, partial initialization, subscript equivalence |
-| `06-Strings/` | — | Placeholder (`.gitkeep`) |
+| `06-Strings/` | 13 | Null-terminated `char[]`, `sizeof` vs `strlen`, `scanf`/`fgets` input, pointer traversal, frequency analysis, and reversal |
 | `07-Pointers/` | 9 | Pointer sizes, dereferencing, increment/decrement, offset arithmetic, pointer subtraction, array equivalence |
 | `08-Structures/` | 12 | Struct alignment/padding, `#pragma pack(1)`, `.` vs `->` access, nested/array/pointer structs, intentional member-init error demo |
 | `09-Unions/` | 3 | Union memory sizing and shared-memory overlays (`float`/`int` and `int`/`char`) |
-| `10-Dynamic-Memory-Allocation/` | — | Placeholder (`.gitkeep`) |
+| `10-Dynamic-Memory-Allocation/` | 7 | Heap allocation via `malloc()`, `NULL` checks, dynamic integer arrays, dynamic strings, and `free()` cleanup |
 | `11-File-Handling/` | 9 | POSIX system calls (`creat`, `open`, `read`, `write`, `close`, `unlink`) + `Hello.txt` sample file |
 | `12-Preprocessor/` | 3 | Multi-file compilation with custom header (`CircleArea.h`), `#define PI`, helper, and main module |
-| `13-Bitwise-Operations/` | — | Placeholder (`.gitkeep`) |
+| `13-Bitwise-Operations/` | 12 | Number radix formatting (`%d`/`%o`/`%x`/`%X`), hex literals, `&`, `|`, `^`, `<<`, `>>`, and signed/unsigned `~` |
 
 ## Highlights
 - **PascalCase Filenames**: Every `.c` and `.h` file uses descriptive PascalCase naming reflecting its exact behavior.
@@ -102,16 +102,23 @@ A
 Area of Circle is :176.625000
 ```
 
+**`13-Bitwise-Operations/NumberRadixFormatSpecifiers.c`**
+```text
+Decimal :67
+Octal :103
+HexaDecimal :43
+HexaDecimal :43
+```
+
 ## Key Concepts Covered
-- **Types & Scope**: `char`, `int`, `float`, `double`, `short`, `long`, `typedef`, local vs. global variables.
-- **Arrays & Pointers**: Base addressing (`Arr` vs `&Arr`), `(&Arr) + 1`, pointer offsets/subtraction, and subscript-pointer equivalence (`Arr[i] == *(Arr + i) == i[Arr]`).
-- **Structures & Unions**: Byte alignment, `#pragma pack(1)`, direct (`.`) vs. indirect (`->`) member access, nested structures, and shared-memory overlays.
-- **POSIX I/O & Modularity**: File descriptors via `creat()`, `open()`, `read()`, `write()`, `close()`, `unlink()`, and header-based multi-file linking.
+- **Types, Operators & Control Flow**: `char`, `int`, `float`, `double`, `short`, `long`, `typedef`, logical/relational operators, `if/else-if/switch` branching, and `for`/`while` loops.
+- **Arrays, Strings & Pointers**: Base addressing (`Arr` vs `&Arr`), `(&Arr) + 1`, `'\0'` termination, custom `strlenX()` / `strrevx()`, character frequency, pointer offsets/subtraction, and subscript-pointer equivalence (`Arr[i] == *(Arr + i) == i[Arr]`).
+- **Dynamic Memory, Structures & Unions**: `malloc()`/`free()` heap buffers, byte alignment, `#pragma pack(1)`, direct (`.`) vs. indirect (`->`) member access, nested structures, and shared-memory overlays.
+- **POSIX I/O, Modularity & Bitwise Logic**: File descriptors via `creat()`, `open()`, `read()`, `write()`, `close()`, `unlink()`, header-based multi-file linking, radix representations (`0x` hex, `%o`, `%x`, `%X`), and bit manipulation (`&`, `|`, `^`, `<<`, `>>`, `~`).
 
 ## Verification & Notes
-- **Compilation Check (`gcc 16.2.1`)**: Out of 56 `.c` files, **53 standalone programs** and the **multi-file `12-Preprocessor/` build** compiled cleanly; **1 intentional negative example** (`08-Structures/StructMemberInitError.c`) failed compilation as designed.
+- **Compilation Check (`gcc 16.2.1`)**: Out of 101 `.c` files, **98 standalone programs** and the **multi-file `12-Preprocessor/` build** compiled cleanly (`100/101`); **1 intentional negative example** (`08-Structures/StructMemberInitError.c`) failed compilation as designed.
 - **Format Warnings**: Conceptual address/size demonstrations using `%d` emit compiler format warnings on 64-bit targets while preserving classroom code.
-- **Placeholders**: `06-Strings/`, `10-Dynamic-Memory-Allocation/`, and `13-Bitwise-Operations/` contain `.gitkeep` placeholders for future additions.
 
 ## Author
 - **Name**: Pranav Dhawale
